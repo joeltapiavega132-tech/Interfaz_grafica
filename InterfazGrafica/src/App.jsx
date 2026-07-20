@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 /* ---------------------------------------------------------------
-   TOKENS — paleta institucional ESPE (verde / rojo / blanco)
    bg: #FFFFFF   panel: #FFFFFF   accent (verde): #1B7A43
    amber→rojo de atención: #C81E2C   success: #178C4E   danger: #C81E2C
 ----------------------------------------------------------------*/
@@ -90,9 +89,6 @@ const CALIB_SEED = [
   { id: 5, lectura: 320, volumen: 8 },
 ];
 
-/* ---------------------------------------------------------------
-   SMALL PRIMITIVES
-----------------------------------------------------------------*/
 
 function Panel({ title, eyebrow, right, children, style, bodyStyle }) {
   return (
@@ -175,9 +171,6 @@ function Metric({ label, value, unit, accent, size = 22 }) {
   );
 }
 
-/* ---------------------------------------------------------------
-   SIGNATURE ELEMENT: graduated cylinder with live liquid fill
-----------------------------------------------------------------*/
 
 function CylinderGauge({ current, target, phase }) {
   const maxScale = Math.max(target * 1.15, 1);
@@ -245,10 +238,6 @@ function CylinderGauge({ current, target, phase }) {
   );
 }
 
-/* ---------------------------------------------------------------
-   NUEVA DOSIFICACIÓN — full lifecycle
-----------------------------------------------------------------*/
-
 function NuevaDosificacion({ onComplete }) {
   const [phase, setPhase] = useState("idle"); // idle, prepared, filling, stopping, stabilizing, completed
   const [target, setTarget] = useState(5.0);
@@ -277,7 +266,7 @@ function NuevaDosificacion({ onComplete }) {
     tRef.current = setInterval(() => {
       const t = (Date.now() - startTime) / 1000;
       setElapsed(t);
-      // approach target with a slightly noisy ramp, overshoot a touch like a real pump
+   
       const rate = target / 6.0; // ~6s nominal fill for 'target' mL
       let v = Math.min(target * 1.02, rate * t + Math.sin(t * 3) * 0.03);
       v = Math.max(0, v);
@@ -361,7 +350,6 @@ function NuevaDosificacion({ onComplete }) {
 
   const validVolume = !isNaN(parseFloat(inputVal)) && parseFloat(inputVal) > 0 && parseFloat(inputVal) <= 50;
 
-  /* ---------- IDLE / INPUT ---------- */
   if (phase === "idle") {
     return (
       <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 18 }}>
@@ -426,7 +414,6 @@ function NuevaDosificacion({ onComplete }) {
     );
   }
 
-  /* ---------- PREPARED ---------- */
   if (phase === "prepared") {
     return (
       <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 18 }}>
@@ -465,7 +452,7 @@ function NuevaDosificacion({ onComplete }) {
     );
   }
 
-  /* ---------- FILLING / STOPPING / STABILIZING ---------- */
+
   if (phase === "filling" || phase === "stopping" || phase === "stabilizing") {
     const isFilling = phase === "filling";
     const isStab = phase === "stabilizing";
@@ -546,7 +533,7 @@ function NuevaDosificacion({ onComplete }) {
     );
   }
 
-  /* ---------- COMPLETED ---------- */
+
   if (phase === "completed" && result) {
     const stopIdx = series.findIndex((p) => p.t >= result.tFill);
     return (
@@ -630,9 +617,7 @@ function NuevaDosificacion({ onComplete }) {
   return null;
 }
 
-/* ---------------------------------------------------------------
-   DASHBOARD
-----------------------------------------------------------------*/
+/* DASHBOARD*/
 
 function Dashboard({ onGoNueva }) {
   const last = HISTORY_SEED[0];
@@ -682,9 +667,7 @@ function Dashboard({ onGoNueva }) {
   );
 }
 
-/* ---------------------------------------------------------------
-   HISTORIAL
-----------------------------------------------------------------*/
+/*HISTORIAL*/
 
 function HistTable({ rows, compact }) {
   return (
@@ -751,9 +734,7 @@ function Historial() {
   );
 }
 
-/* ---------------------------------------------------------------
-   GRÁFICAS
-----------------------------------------------------------------*/
+/* GRÁFICAS*/
 
 function Graficas() {
   const [selected, setSelected] = useState(HISTORY_SEED[0].id);
@@ -810,9 +791,7 @@ function Graficas() {
   );
 }
 
-/* ---------------------------------------------------------------
-   CALIBRACIÓN
-----------------------------------------------------------------*/
+/* CALIBRACIÓN-*/
 
 function Calibracion() {
   const [points, setPoints] = useState(CALIB_SEED);
@@ -893,9 +872,7 @@ function Calibracion() {
   );
 }
 
-/* ---------------------------------------------------------------
-   CONFIGURACIÓN
-----------------------------------------------------------------*/
+/* CONFIGURACIÓN*/
 
 function ConfigField({ label, children }) {
   return (
@@ -931,9 +908,7 @@ function Configuracion() {
   );
 }
 
-/* ---------------------------------------------------------------
-   APP SHELL
-----------------------------------------------------------------*/
+/* APP SHELL*/
 
 export default function LiquidFlowApp() {
   const [nav, setNav] = useState("nueva");
